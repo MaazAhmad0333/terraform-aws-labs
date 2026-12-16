@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CloudEdge | Digital Solutions</title>
+
+    <meta name="description"
+        content="Professional digital solutions, cloud services, and technology consulting.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+
+        header {
+            background: #ffffff;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            margin-left: 30px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        /* Hero Section */
+
+        .hero {
+            min-height: 550px;
+            background: linear-gradient(135deg, #0f172a, #1e40af);
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 80px 8%;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #cbd5e1;
+            margin-bottom: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background: #3b82f6;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid white;
+            margin-left: 12px;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #1e40af;
+        }
+
+        /* Common Sections */
+
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-heading h2 {
+            font-size: 34px;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        /* Services */
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 35px 28px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .service-icon {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 21px;
+            margin-bottom: 15px;
+            color: #1e40af;
+        }
+
+        .service-card p {
+            color: #64748b;
+        }
+
+        /* About */
+
+        .about {
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .about-content h2 {
+            font-size: 35px;
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+
+        .about-content p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .about-box {
+            flex: 1;
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            padding: 65px 30px;
+            border-radius: 12px;
+            text-align: center;
+            color: white;
+        }
+
+        .about-box h3 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        /* Why Choose Us */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .feature h3 {
+            margin: 15px 0;
+            color: #1e40af;
+        }
+
+        .feature p {
+            color: #64748b;
+        }
+
+        /* Contact */
+
+        .contact {
+            background: #eff6ff;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .contact p {
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 30px 8%;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 900px) {
+
+            .services,
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 13px;
+            }
+
+            .hero {
+                padding: 70px 6%;
+                min-height: 450px;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .services,
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .about {
+                flex-direction: column;
+            }
+
+            .about-box {
+                width: 100%;
+            }
+
+            section {
+                padding: 60px 6%;
+            }
+
+            .btn {
+                margin-bottom: 10px;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header>
+
+        <div class="logo">
+            CloudEdge.
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Hero Section -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>
+                Building Digital Experiences That Drive Success
+            </h1>
+
+            <p>
+                Empowering businesses with innovative technology,
+                scalable cloud solutions, and modern digital experiences.
+            </p>
+
+            <a href="#services" class="btn">
+                Explore Services
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+                Get In Touch
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Services Section -->
+
+    <section id="services">
+
+        <div class="section-heading">
+
+            <h2>Our Services</h2>
+
+            <p>
+                Innovative solutions designed to help your business grow.
+            </p>
+
+        </div>
+
+        <div class="services">
+
+            <div class="service-card">
+
+                <div class="service-icon">☁️</div>
+
+                <h3>Cloud Solutions</h3>
+
+                <p>
+                    Scalable and secure cloud infrastructure
+                    designed to improve business performance
+                    and operational efficiency.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">💻</div>
+
+                <h3>Web Development</h3>
+
+                <p>
+                    Modern, responsive, and user-friendly
+                    websites that create meaningful digital
+                    experiences.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">🔒</div>
+
+                <h3>Security Solutions</h3>
+
+                <p>
+                    Protect your digital assets with
+                    security-focused solutions and
+                    industry best practices.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">⚙️</div>
+
+                <h3>IT Consulting</h3>
+
+                <p>
+                    Strategic technology consulting to help
+                    organizations make smarter technology
+                    decisions.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">📊</div>
+
+                <h3>Business Analytics</h3>
+
+                <p>
+                    Turn your business data into meaningful
+                    insights and make informed decisions.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">🚀</div>
+
+                <h3>Digital Transformation</h3>
+
+                <p>
+                    Modernize your business processes with
+                    innovative digital technologies.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+
+    <section class="about" id="about">
+
+        <div class="about-content">
+
+            <h2>Technology That Moves Your Business Forward</h2>
+
+            <p>
+                At CloudEdge, we believe technology should make
+                businesses stronger, smarter, and more efficient.
+            </p>
+
+            <p>
+                Our focus is on delivering reliable, scalable,
+                and innovative solutions that help organizations
+                achieve their business goals.
+            </p>
+
+            <a href="#contact" class="btn">
+                Learn More
+            </a>
+
+        </div>
+
+
+        <div class="about-box">
+
+            <h3>100%</h3>
+
+            <p>Commitment to Quality</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Why Choose Us -->
+
+    <section>
+
+        <div class="section-heading">
+
+            <h2>Why Choose Us?</h2>
+
+            <p>
+                We combine technology, expertise, and innovation.
+            </p>
+
+        </div>
+
+
+        <div class="features">
+
+            <div class="feature">
+
+                <div class="service-icon">⭐</div>
+
+                <h3>Quality First</h3>
+
+                <p>
+                    We prioritize quality and reliability
+                    in everything we deliver.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="service-icon">🤝</div>
+
+                <h3>Customer Focus</h3>
+
+                <p>
+                    We build solutions around customer
+                    needs and business objectives.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="service-icon">⚡</div>
+
+                <h3>Innovation</h3>
+
+                <p>
+                    We embrace modern technologies to
+                    deliver better solutions.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact Section -->
+
+    <section class="contact" id="contact">
+
+        <h2>Let's Build Something Great Together</h2>
+
+        <p>
+            Have a project in mind? Let's discuss how we can help
+            your business grow.
+        </p>
+
+        <a href="mailto:info@example.com" class="btn">
+            Contact Us
+        </a>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © 2026 CloudEdge. All Rights Reserved.
+        </p>
+
+        <p>
+            Professional Digital & Cloud Solutions
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
